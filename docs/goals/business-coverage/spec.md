@@ -46,6 +46,12 @@ How it gets built is in [plan.md](plan.md).
 17. From the first week, save new sales-tax permits, new companies, alcohol applications, state building projects, College Station permits and Bryan site plans.
 18. If a download fails, the next run catches up where the source allows it. Any gap is recorded.
 
+**A record of the work**
+
+19. Every task adds dated entries to the agent's work log in `docs/log/` when it starts and when it finishes: what was done, why, what was found and what comes next.
+20. Commits are small. Each does one thing, and its message starts with the agent's name and says what changed and why.
+21. Every decision is written down with its reason, in the log, spec or plan. History is never rewritten or deleted.
+
 ## Done when
 
 | Test | Pass mark |
@@ -57,6 +63,7 @@ How it gets built is in [plan.md](plan.md).
 | **Buildings.** Commercial addresses on the Brazos tax roll, suite by suite | 95% have a tenant or a documented reason. The rest are listed |
 | **Record quality.** 300 random records checked by hand | No more than 2% duplicates and 1% wrong joins |
 | **Rebuild.** Rebuild the finished lists from the saved files | Same records, same IDs, same counts |
+| **Paper trail.** Pick five finished tasks and five business records at random | Each task can be followed from its log entry to its commits and PR. Each record can be followed back to its original source rows |
 | **Early clues.** 14 days in a row | Every scheduled run succeeded or was caught up, with any gap recorded |
 
 The seven areas are urban Brazos, rural Brazos, Robertson towns, rural Robertson, Navasota, Caldwell and Madisonville.
@@ -69,7 +76,9 @@ The seven areas are urban Brazos, rural Brazos, Robertson towns, rural Robertson
 
 - Use free online sources only. No paid data, records requests or outreach.
 - Store data as files in one private GitHub repo. Neon comes later, so files must load into it without changing IDs.
-- No business data goes in this repo. Progress reports here contain counts only.
+- No business data goes in this repo. Progress reports and logs here contain counts only.
+- Names, phone numbers and addresses are kept in full in the data files. The data repo must stay private. If it ever becomes public, data work stops until that's fixed.
+- Normal lists show only the town and ZIP for home businesses, as Nick asked earlier. The full address stays in the data.
 - No passwords or keys in any repo.
 - No CTWP customer data, accounts or computers.
 - Merchant-services notes don't go in the data repo.
@@ -83,11 +92,19 @@ We do keep a phone number or website when a source already shows it. We just don
 
 ## Owner decisions
 
+### Answered by Nick on December 15, 2026
+
+| # | Decision | Answer |
+|---|---|---|
+| 1 | Make this planning repo private? | **Yes.** The coordinator is changing it. It must show as private before Task 1 starts |
+| 2 | Keep names, phone numbers and addresses in the business data? | **Yes. Don't strip them.** They're allowed in data files only while the repo holding them is private. They stay out of commits, PRs, logs and docs. `AGENTS.md` now says this |
+| 3 | Document the work so it can be traced later? | **Yes.** Requirements 19 to 21 cover it |
+
+### Still open
+
 | # | Decision | Recommended answer | If you say no |
 |---|---|---|---|
-| 1 | **Make this planning repo private?** It was public when I checked while writing this | **Yes, before any work starts** | Anyone can keep reading your plans |
-| 2 | **Allow names, phone numbers and addresses from public sources in the private data repo?** `AGENTS.md` currently bans personal names, phones and emails in git | **Yes, in that one repo only** | We leave them out. Matching gets worse, and many one-person businesses would show only an ID |
-| 3 | **Include the full Maps sweep in this goal?** It's on the later list, but we can't claim full coverage without it | **Yes** | We finish with public lists only and report a known gap |
-| 4 | **Should only you have access to the data repo at first?** Anyone who can open it sees everything, including home addresses | **Yes.** You send Ryan the town lists, which show only town and ZIP for home businesses | We'd need a second repo to keep home addresses private |
-| 5 | **Which computer runs the Maps searches?** | **Your own, signed out of Google.** Never a CTWP computer or account | We need another computer that isn't CTWP's |
-| 6 | **Will you and Ryan walk the 35 blocks?** | **Yes, split between you** | We lose the only test that doesn't rely on online lists |
+| 4 | **Include the full Maps sweep in this goal?** It's on the later list, but we can't claim full coverage without it | **Yes** | We finish with public lists only and report a known gap |
+| 5 | **Should only you have access to the data repo at first?** Anyone who can open it sees everything, including home addresses | **Yes.** You send Ryan the town lists, which show only town and ZIP for home businesses | We'd need a second repo to keep home addresses private |
+| 6 | **Which computer runs the Maps searches?** | **Your own, signed out of Google.** Never a CTWP computer or account | We need another computer that isn't CTWP's |
+| 7 | **Will you and Ryan walk the 35 blocks?** | **Yes, split between you** | We lose the only test that doesn't rely on online lists |

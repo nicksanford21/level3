@@ -24,7 +24,7 @@ Early clues save in the background from Task 2 on.
 | `raw/` | Market rows as received, by source and date. Never edited |
 | `matches/` | Permanent IDs, which rows belong together, and why |
 | `lists/` | The finished lists Nick opens, split by town. Rebuilt by the code, never edited by hand |
-| `private/` | Home addresses and people named on permits |
+| `private/` | The full version of each list, with home addresses and people named on permits |
 | `maps/` | Maps tasks, returned files and a task index |
 | `sealed-tests/` | The hidden test lists. The matching code can't read this folder |
 
@@ -36,7 +36,18 @@ Early clues save in the background from Task 2 on.
 - **Big lists are saved once,** then only the daily changes are added.
 - **One agent at a time updates `matches/` and `lists/`.** Other agents add only their own raw files.
 - **The finished lists can always be rebuilt** from `raw/` and `matches/`. That's also how they'll load into Neon later.
-- **Logs show counts only,** never names or addresses.
+- **Job output and work logs show counts only,** never names or addresses from the data.
+- **Names and addresses stay in the data files.** Before saving, the code checks that the data repo is private. If it isn't, the run stops.
+
+### Keeping a record
+
+Every task must do all of this before its PR is ready:
+
+- **Work log:** a dated entry in `docs/log/<agent>.md` at the start and at the finish. Each says what was done, why, what was found and what comes next.
+- **Small commits:** one change each. The message starts with the agent's name and says what changed and why. For example: `claude: save Hearne tax permits, so Nick can see a first list`.
+- **Decisions:** written with the reason in the log, spec or plan.
+- **Data commits too:** each one in `level3-data` names the task, source and date. The log entry links to it.
+- **History stays:** no force-pushes, and no editing or deleting another agent's log.
 
 ### How matching works
 
@@ -46,9 +57,9 @@ Early clues save in the background from Task 2 on.
 
 ## Owner setup
 
-About 20 to 30 minutes for Nick, once. GitHub's wording may differ slightly.
+About 20 minutes for Nick, once. GitHub's wording may differ slightly.
 
-1. **Make this repo private** (2 min). Open `level3` on GitHub → Settings → General → Danger Zone → Change visibility → Private.
+1. **Make this repo private.** Nick said yes, and the coordinator is doing it. Check that `level3` shows "Private" next to its name on GitHub.
 2. **Create the data repo** (3 min). Click + → New repository. Name it `level3-data`, choose **Private**, tick "Add a README file" and create it. Don't invite anyone.
 3. **Create a key for it** (5 min). Go to your profile picture → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
    - Name: `level3-data-key`. Expiration: one year, with a calendar reminder.
@@ -58,16 +69,18 @@ About 20 to 30 minutes for Nick, once. GitHub's wording may differ slightly.
 4. **Save the key in two places** (5 min), both named `DATA_REPO_TOKEN`.
    - For scheduled jobs: `level3` → Settings → Secrets and variables → **Actions** → New repository secret.
    - For the agents: the same page → **Codespaces** → New repository secret. Then restart the Codespace.
-5. **Answer the owner decisions** in spec.md (5 min). Merging this PR means yes to all six unless you comment otherwise.
+5. **Answer the four open decisions** in spec.md (5 min). Merging this PR means yes to all four unless you comment otherwise.
 6. **Before Task 10:** set up Claude Code or Codex with its browser tool on your own computer. The task will include exact steps.
 
 ## Build order
 
 Each task is one small PR that leaves `main` working. Any PR that touches data also reports rows in, rows matched, rows new, and rows set aside. Data goes to `level3-data`, never into the PR.
 
+**A task isn't finished until its work log entries are in and its commits are small and clear,** as described in "Keeping a record." A reviewer sends it back if either is missing.
+
 | # | Task | What it must prove |
 |---|---|---|
-| **1** | **Hearne, start to finish.** Update the `AGENTS.md` rule from decision 2. Download active sales-tax locations for Hearne (about 216), save the raw rows, give each a permanent ID and publish `lists/hearne.csv` and a short count report | **Nick opens the Hearne list on his phone or computer.** Running it twice gives the same IDs. Home addresses show only town and ZIP |
+| **1** | **Hearne, start to finish.** Download active sales-tax locations for Hearne (about 216), save the raw rows, give each a permanent ID and publish `lists/hearne.csv` and a short count report | **Nick opens the Hearne list on his phone or computer.** Running it twice gives the same IDs. Home addresses show only town and ZIP here and stay complete in `private/`. The run stops if the data repo is public |
 | **2** | **State early clues, daily.** Schedule sales tax, franchise, alcohol licenses, applications and moves, and state building projects for the five counties involved | Two scheduled runs save dated files. A forced failure is recorded and caught up |
 | **3** | **City early clues, weekly.** College Station permits, Bryan site plans and Bryan's engineering log | The newest posted file is saved, and one project can be traced back to its source |
 | **4** | **Market map and sealed tests.** Build the area boundaries and tags. Lock away the seven hidden lists | Known addresses inside, outside and near each edge are tagged correctly. The matching code fails if it tries to open a sealed list |
