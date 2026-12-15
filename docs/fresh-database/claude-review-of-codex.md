@@ -44,8 +44,8 @@ Its 27,000 estimate is a fair rough size for the two counties, but not a reachab
 - **Use three private repos, separate from this planning one:**
   - **Shared business data.**
   - **Google Maps data**, so it can be removed whole. Git keeps old versions of deleted rows.
-  - **Merchant-services notes**, for Nick only. Anyone who can open a GitHub repo can read all of it, so Ryan can't share that one.
-- **Home addresses need their own plan.** Files can't hide a column from someone with access. Keep exact home addresses in a Nick-only file, and show only the town and ZIP in the shared one.
+  - **Merchant-services notes and home addresses**, for Nick only. Anyone who can open a GitHub repo can read all of it, so Ryan can't share that one.
+- **Home addresses need their own plan.** Files can't hide a column from someone with access. Keep exact home addresses in the Nick-only repo, and show only the town and ZIP in the shared one.
 - **Keep files small and plain.** Save only market rows, split by source and date. GitHub rejects very large files (100 MB, from memory). Statewide downloads stay out.
 - **Use three layers:** original rows that never change, match decisions, and a finished business list rebuilt from the first two. Every record gets a permanent ID from day one, so the files can load into Neon later without starting over.
 - **Files can't lock a task.** The coordinator assigns each Maps task to one agent in advance, and each agent writes only its own files. One agent builds the finished list.
