@@ -42,7 +42,7 @@ The counts come from samples I pulled on December 15, 2026. "Both counties" mean
 
 ## 5. Is a prospect the company, each location, or each department?
 
-**Why it matters:** A chain with six stores could be one record or six. Texas A&M could be one record or hundreds, since a department or building may make its own copier decision. You know how those purchases really work.
+**Why it matters:** A chain with six stores could be one record or six. Texas A&M could be one record or many, since a department or building may make its own copier decision. You know how those purchases really work.
 
 **Recommended answer:** One record per location, all linked to the parent company. For Texas A&M, hospitals, school districts, cities and counties, also one record per department or campus office that we can identify from public directories.
 
@@ -58,7 +58,7 @@ The counts come from samples I pulled on December 15, 2026. "Both counties" mean
 
 ## 7. Which non-business organizations and odd cases do you want?
 
-**Why it matters:** Churches, schools, government offices and clubs use copiers, and some take card payments. The IRS lists about 1,390 tax-exempt organizations in ZIP codes that cover the two counties, with a few from just outside. Many are small clubs with no office.
+**Why it matters:** Churches, schools, government offices and clubs use copiers, and some take card payments. The IRS lists about 1,390 tax-exempt organizations in ZIP codes that cover the two counties. That includes some from just outside, because ZIP codes cross the county line. Many are small clubs with no office.
 
 **Recommended answer:** Include churches, schools, government offices, nonprofits, clubs, farms and ranches, apartment complexes, short-term rentals, food trucks and regular market vendors. Leave out things that aren't organizations, such as ATMs, parks, statues and unstaffed cell towers.
 
