@@ -1,7 +1,7 @@
 # Plan a fresh database of every business in our market
 
 ## Who you're working for
-Nick Sanford and Ryan Grosso are salespeople in Bryan/College Station, Texas. Their market is **Brazos and Robertson counties**. They sell two unrelated products, and one database should serve both.
+Nick and Ryan are salespeople in Bryan/College Station, Texas. Their market is **Brazos and Robertson counties**. They sell two unrelated products, and one database should serve both.
 
 **Copiers, for CTWP.** CTWP is an independent copier and office-equipment dealer with headquarters in Waco, Texas, and an office in Bryan. It sells, leases, rents and services office copiers, printers and wide-format printers. Nick and Ryan are the sales reps for the Bryan office.
 
