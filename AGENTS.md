@@ -31,9 +31,15 @@ These rules are for every agent working in this repo: Codex, Claude Code, Grok B
 - Keep final reports short: what you did, links, commit SHAs, open questions and blockers. Leave out internal deliberation.
 - When you write for someone else, include only what that audience needs.
 
+## Keeping a record
+- Keep a work log at `docs/log/<your-agent-name>.md`. Add a dated entry when you start and when you finish a piece of work: what you did, why, what you found and what comes next. Newest entry at the bottom.
+- Commit small and often. Each commit does one thing. Its message starts with your agent name and says what changed and why.
+- When you decide something, write the decision and the reason where it belongs (the log, the spec or the plan), so anyone can follow it later.
+- Never rewrite or delete history. No force-pushes, and no deleting another agent log.
+
 ## Hard rules
 - Never put secrets, API keys, tokens or passwords into git, logs, PRs or commit messages.
-- Never put personal names, phone numbers or emails into git, logs, PRs or commit messages. Use roles instead of names. The one exception is the first names of the owner and his sales partner.
+- Personal names, addresses, phone numbers and emails belong only in data files, and only while the repo is private. Keep them out of commit messages, PR text, logs, plans and docs, and use roles there. The first names of the owner and his sales partner are fine anywhere.
 - Without explicit approval in the task, don't take destructive or outbound actions: no database writes, deletes, force-pushes, merges, outreach, emails, posts or purchases.
 - Read-only is the default for live systems and production data.
 - If a rule here blocks the task, stop that part and report it. Don't work around it.
