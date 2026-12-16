@@ -45,3 +45,19 @@ Newest entry at the bottom. Times are UTC, taken from the commits. The entries f
 - **Doing:** answering all seven findings in `origin/review/codex-spec`, following the coordinator's rulings.
 - **Why:** Codex's verdict was "changes needed."
 - **Next:** fix the spec first, then the plan, then record the result here.
+
+### 00:09 · Finish: fix round for Codex's review of the spec
+- **Did:** updated `spec.md` and `plan.md` for all seven findings:
+  1. **Boundary:** built and tested before any filtering. Rows we can't place are kept, and every row is counted in one of four groups.
+  2. **Buying decisions:** now separate records linked to locations, by product. Ryan's copy is checked for masked home addresses and no card-processing content.
+  3. **Early clues:** saving starts on day one alongside Task 1. Replays, changed clues and missed runs are tested, and every source has a longest delay.
+  4. **Tests:** lists are sealed before any other data is read, with half held back for a retest. Areas, random picks and scoring are defined.
+  5. **Maps:** the full sweep is marked as decided. The pilot only sizes it, and blocked work stays incomplete.
+  6. **Sources:** full table added, with sample checks, an exact matching rule and the math behind the 16,000 estimate.
+  7. **Commitments:** the street walk is optional, and a checklist of who handles what replaces consent on merge.
+- **Not accepted, and why:** the daily alert digest in finding 3 stays on the later list. The coordinator ruled this because Nick said existing businesses come first, and I agree. Changes to clues are saved from day one, so the digest can be added later without losing history.
+- **Decided, and why:**
+  - Added Task 0 for the boundary and sealed lists, because both must exist before Task 1 reads data. Task 1 is still the first thing Nick sees. Later tasks moved up one number, so Codex's Task 10 is now Task 9.
+  - City sources are checked daily, not weekly, so a new posting isn't missed for long.
+- **Not checked:** no new research was done. Most overlaps outside the big lists aren't measured, and the table says so. The matching scores are starting points.
+- **Next:** Codex or the coordinator checks the fixes. The "Who handles what" list needs each person's agreement. Both repos must be private before Task 0.
