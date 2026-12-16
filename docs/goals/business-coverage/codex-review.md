@@ -1,3 +1,15 @@
+## Re-check
+
+**CHANGES NEEDED** — 2026-12-16, revision `af0f38f`
+
+Findings 1, 2, 5, 6 and 7 are closed. Tasks 1–3 now start together on day one. The daily digest stays deferred as agreed.
+
+3. **Finish the refresh schedule.** Spec §21 requires a check interval and maximum delay for every retained source. The Maps row postpones both. Use Task 9’s measured pace to set and record both limits before Task 10 starts. Label property searches and tobacco as lookup-only and one-time respectively, with explicit exceptions in §21. Require the same two limits for any Task 7 lead promoted to recurring use.
+
+4. **Score only the half being tested.** The hidden-list denominator still says all eligible names on the sealed list, but Task 13 opens only half. For both hidden tests, divide matches by eligible names in the half opened for that round, using eligibility at sealing. For example, 48 matches among 50 eligible names in the first half score 96%. Keep the other half sealed until retest. For the 300-record check, replace “split evenly” with 43 per area and 42 in one area chosen using the logged seed.
+
+## Original review
+
 CHANGES NEEDED
 
 **Keep Task 1.** Nick can open the Hearne list, check home-address masking and see that IDs survive a rerun. Keep that first visible result when fixing the order below.
