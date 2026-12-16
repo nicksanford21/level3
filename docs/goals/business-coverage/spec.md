@@ -58,23 +58,54 @@ How it gets built is in [plan.md](plan.md).
 
 ## Done when
 
-| Test | Pass mark |
+Every result is shown as a count, such as "57 of 60," for each area.
+
+| Test | What we divide by | Pass mark |
+|---|---|---|
+| **Hidden lists.** Banks, food stores that take SNAP, pharmacies, public schools and the Madison County chamber | Names on the list that were active and in the market when we sealed it | 95% found on each list |
+| **Hidden trades.** Plumbing and pest control companies, which often have no storefront | Same | 85% found on each list |
+| **Maps repeat.** A different agent re-searches random squares with different words: 5% of each area's squares, and at least three | All open businesses in those squares, old and new | No more than 2% are new |
+| **Buildings.** Commercial addresses on the Brazos tax roll | **Suites, not addresses.** Each address counts as at least one suite, plus every other suite any source shows | 95% have a tenant, or proof they're vacant or not a business. "Unresolved" counts as a miss |
+| **Record quality.** 300 records checked by hand, split evenly across the seven areas | The 300 records | No more than 2% duplicates and 1% wrong joins |
+| **Buying decisions.** A made-up chain with one copier buyer and three separate card buyers, and two departments that buy on their own | Every link in the example | All correct, with unknowns left as "unknown" |
+| **Ryan's copy** | Every column and row in the file | No home street addresses, and no card-processing decisions or notes |
+| **Rebuild.** Rebuild the finished lists from the saved files | All records | Same records, IDs and counts |
+| **Paper trail.** Five finished tasks and five business records, picked at random | The ten picked | Each task leads from log to commits to PR. Each record leads to its original source rows |
+| **Early clues.** 14 days in a row | Every scheduled run | Each run succeeded or was caught up, with any gap recorded |
+| **Street walk (optional).** Nick and Ryan write down every business on random blocks before seeing our list. 35 blocks, five per area, is ideal | Every open business they saw | 95% overall. **If it's skipped, the scorecard says "not tested"** |
+
+**The seven areas**
+
+| Area | Boundary |
 |---|---|
-| **Hidden lists.** Banks, food stores that take SNAP, pharmacies, public schools and the Madison County chamber are locked away before we load anything, then compared | We found 95% of the active, in-market names on each list |
-| **Hidden trades.** The same test with plumbing and pest control companies, which often have no storefront | 85% on each list |
-| **Street walk.** Nick and Ryan write down every business on 35 random blocks, five in each of seven areas, before seeing our list | 95% overall, and at least 90% in each area |
-| **Maps repeat.** A different agent re-searches a random 5% of the map with different words | No more than 2% new open businesses |
-| **Buildings.** Commercial addresses on the Brazos tax roll, suite by suite | 95% have a tenant or a documented reason. The rest are listed |
-| **Record quality.** 300 random records checked by hand | No more than 2% duplicates and 1% wrong joins |
-| **Rebuild.** Rebuild the finished lists from the saved files | Same records, same IDs, same counts |
-| **Paper trail.** Pick five finished tasks and five business records at random | Each task can be followed from its log entry to its commits and PR. Each record can be followed back to its original source rows |
-| **Early clues.** 14 days in a row | Every scheduled run succeeded or was caught up, with any gap recorded |
+| Urban Brazos | Inside the Bryan or College Station city limits |
+| Rural Brazos | The rest of Brazos County |
+| Robertson towns | Inside the Hearne, Franklin, Calvert or Bremond city limits |
+| Rural Robertson | The rest of Robertson County |
+| Navasota, Caldwell, Madisonville (three areas) | Each town's ZIP code and five-mile zone, outside the two counties. Any overlap goes to the nearest town |
 
-The seven areas are urban Brazos, rural Brazos, Robertson towns, rural Robertson, Navasota, Caldwell and Madisonville.
+**How random picks are made.** The computer picks them using a starting number written in the work log before the pick. Anyone can rerun it and get the same picks.
 
-**If a test fails,** add what we missed, fix the cause and test again with a fresh sample. Once a hidden list has been opened, it can't be used as a blind test again.
+**Fair retests.** Before any other data is read, each hidden list is split at random into two halves. The first half is for the first test. The second stays sealed for one retest. Maps and building retests use new random picks. If no unseen sample is left, the result is marked **"unverified,"** not passed.
 
-**Passing doesn't prove we have 100%.** Someone working for cash with no listing, license or permit can't be found this way. My rough estimate is 16,000 businesses that leave a public trace, not counting every farm. It's a size guide, not a finish line.
+**If a test fails,** we add what we missed, fix the cause and retest. If Nick decides to live with a gap, it's reported as **"accepted gap,"** never as a pass.
+
+**What can't be tested:** Robertson, Grimes, Burleson and Madison counties have no commercial building list we can use the same way, so that test covers Brazos only.
+
+**Passing doesn't prove we have 100%.** Someone working for cash with no listing, license or permit can't be found this way.
+
+### Where the 16,000 estimate comes from
+
+This is a size guide, not a finish line. It doesn't fully count farms.
+
+| Part | Count |
+|---|---|
+| Locations with employees (Census, 2023) | 6,091 |
+| Businesses with no employees (Census, 2024): about 25,100, of which I guess 35% leave a public trace | about 8,800 |
+| Government offices, A&M departments and others the Census leaves out (my guess) | 1,000 |
+| **Total** | **about 15,900** |
+
+The 25,100 includes my estimate of 4,430 for the three ZIP codes, because the Census doesn't publish that number. Using 25% or 50% instead of 35%, and 500 or 1,500 for the last line, gives a range of about 12,900 to 20,200.
 
 ## Constraints
 
