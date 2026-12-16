@@ -61,3 +61,13 @@ Newest entry at the bottom. Times are UTC, taken from the commits. The entries f
   - City sources are checked daily, not weekly, so a new posting isn't missed for long.
 - **Not checked:** no new research was done. Most overlaps outside the big lists aren't measured, and the table says so. The matching scores are starting points.
 - **Next:** Codex or the coordinator checks the fixes. The "Who handles what" list needs each person's agreement. Both repos must be private before Task 0.
+
+### 00:13 · Last fix round: Codex's re-check of the spec
+- **Did:** closed the two findings Codex left open.
+  - **Finding 3, schedules:** the Maps re-check schedule and longest delay must be set from Task 9's measured speed before Task 10 starts. Property searches are marked lookup-only and tobacco one-time, with both named as exceptions in requirement 21. Any Task 7 lead we keep checking needs both limits too.
+  - **Finding 4, scoring:** hidden lists are scored only on the half opened for that round, using who was eligible at sealing. The 300-record check is now 43 records in six areas and 42 in the seventh, picked by the logged starting number.
+- **Why:** a score against the whole list would look like a failure when only half is open, and 300 doesn't divide evenly by seven.
+- **Decided:** accepted both fixes as written. The daily digest stays on the later list, as Codex agreed.
+- **Correction:** the entry above says later tasks "moved up one number." They moved down one: Codex's Task 10 became Task 9.
+- **Found:** GitHub still showed this repo as public.
+- **Next:** Nick reviews and merges PR 3. Both repos must be private before Task 0.
