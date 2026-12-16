@@ -39,7 +39,7 @@ How it gets built is in [plan.md](plan.md).
 
 **Finding what's missing**
 
-15. Google Maps is searched across the whole market, including areas where we know of no businesses.
+15. The full Google Maps sweep covers the whole market, including areas where we know of no businesses. Blocked or unvisited work counts as incomplete.
 16. Every likely-open public record missing from Maps is looked up by name. Every Maps business missing from public records is looked up in state data.
 17. Every suite we can identify in a commercial building has a tenant, is marked vacant, or is marked unresolved. One tenant doesn't clear a whole plaza.
 
@@ -109,7 +109,8 @@ The 25,100 includes my estimate of 4,430 for the three ZIP codes, because the Ce
 
 ## Constraints
 
-- Use free online sources only. No paid data, records requests or outreach.
+- Use free online sources only. No paid data or paid services, no rented servers, no Google Places API, no records requests and no outreach.
+- Scheduled jobs must fit GitHub's free allowance, with the spending limit set to $0.
 - Store data as files in one private GitHub repo. Neon comes later, so files must load into it without changing IDs.
 - No business data goes in this repo. Progress reports and logs here contain counts only.
 - Names, phone numbers and addresses are kept in full in the data files. The data repo must stay private. If it ever becomes public, data work stops until that's fixed.
@@ -134,12 +135,19 @@ We do keep a phone number or website when a source already shows it. We just don
 | 1 | Make this planning repo private? | **Yes.** The coordinator is changing it. It must show as private before Task 1 starts |
 | 2 | Keep names, phone numbers and addresses in the business data? | **Yes. Don't strip them.** They're allowed in data files only while the repo holding them is private. They stay out of commits, PRs, logs and docs. `AGENTS.md` now says this |
 | 3 | Document the work so it can be traced later? | **Yes.** Requirements 22 to 24 cover it |
+| 4 | Run the full Google Maps sweep? | **Yes.** Nick decided this in round 1. The pilot only measures how big the job is |
 
-### Still open
+### Who handles what
 
-| # | Decision | Recommended answer | If you say no |
-|---|---|---|---|
-| 4 | **Include the full Maps sweep in this goal?** It's on the later list, but we can't claim full coverage without it | **Yes** | We finish with public lists only and report a known gap |
-| 5 | **Should only you have access to the data repo at first?** Anyone who can open it sees everything, including home addresses | **Yes.** You send Ryan the town lists, which show only town and ZIP for home businesses | We'd need a second repo to keep home addresses private |
-| 6 | **Which computer runs the Maps searches?** | **Your own, signed out of Google.** Never a CTWP computer or account | We need another computer that isn't CTWP's |
-| 7 | **Will you and Ryan walk the 35 blocks?** | **Yes, split between you** | We lose the only test that doesn't rely on online lists |
+Merging this PR approves the spec for building. It doesn't sign anyone up for the items below. Tick each one when the person agrees.
+
+| OK? | Job | Recommended person |
+|---|---|---|
+| ☐ | Open blocked sites in a normal browser and report what's public | Coordinator |
+| ☐ | Settle matches the reviewing agent can't | Coordinator. Nick decides only the exceptions |
+| ☐ | Check and send Ryan's copy | Nick, after the automatic check passes |
+| ☐ | Turn the pilot results into a Maps schedule and assign the tasks | Coordinator. Nick sees the size first |
+| ☐ | Provide the computer for the Maps searches: not CTWP's, and signed out of Google | Nick |
+| ☐ | Accept or reject any remaining gap | Nick only |
+| ☐ | Control who can open the data repo. Only Nick at first, because it holds home addresses | Nick |
+| ☐ | Street walk (optional) | Nick and Ryan. If they skip it, that test shows "not tested" |
