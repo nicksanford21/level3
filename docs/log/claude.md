@@ -38,3 +38,10 @@ Newest entry at the bottom. Times are UTC, taken from the commits. The entries f
 - **Decided, and why:** names and addresses stay complete in the data files. Normal lists still show only the town and ZIP for home businesses, because Nick asked for that earlier. Data runs stop if the data repo isn't private, since the new rule depends on it.
 - **Found:** GitHub still showed this repo as public when I checked. The coordinator is changing it.
 - **Next:** Nick answers the four open decisions in `spec.md` and does the owner setup in `plan.md`. Then Task 1, the Hearne list, can start. Nothing has been built yet.
+
+## 2026-12-16
+
+### 00:06 · Start: fix round for Codex's review of the spec
+- **Doing:** answering all seven findings in `origin/review/codex-spec`, following the coordinator's rulings.
+- **Why:** Codex's verdict was "changes needed."
+- **Next:** fix the spec first, then the plan, then record the result here.
