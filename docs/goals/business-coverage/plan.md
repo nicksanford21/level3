@@ -112,7 +112,7 @@ Each task is one small PR that leaves `main` working. Any PR that touches data a
 | **6** | **Lists that add the most.** TDLR shops and licensed people, child care, medical providers, nonprofits and trucking | The report shows how many new businesses each list added, by area |
 | **7** | **Smaller lists.** Everything marked "Task 7" in the source table | Each list is loaded or rejected, with a reason. Blocked sites go to the person named in the spec |
 | **8** | **Organizations with many buyers.** A&M departments, private schools, government offices and churches | Each has its own record and parent. Anything we couldn't list is named as a gap |
-| **9** | **Maps pilot, to size the job.** Write the agent instructions, task files and file checker. Test Hearne, one dense Bryan or College Station square and one rural square | We know the speed, the result limit and which searches find new businesses. The file checker passes every check under "Maps method." Nick sees the size of the full job |
+| **9** | **Maps pilot, to size the job.** Write the agent instructions, task files and file checker. Test Hearne, one dense Bryan or College Station square and one rural square | We know the speed, the result limit and which searches find new businesses. The file checker passes every check under "Maps method." Nick sees the size of the full job. How often Maps is re-checked, and the longest delay, are set from the measured speed and recorded in the source table. **Task 10 can't start without both** |
 | **10** | **Full Maps sweep: Bryan and College Station** | Every square and type is done. Blocked or unvisited work keeps this task open |
 | **11** | **Full Maps sweep: everywhere else** | Same, including areas with no known businesses |
 | **12** | **Chase the gaps.** Look up what's missing on either side, and check commercial buildings suite by suite | Every lookup is found, not found or uncertain. Open gaps are listed by area |
@@ -151,7 +151,7 @@ Counts are from December 15, 2026. "Market" means the two counties plus the thre
 | Bryan [site plans](https://docs.bryantx.gov/planning_development/SDRC/2026%20SDRC/) and [engineering log](https://docs.bryantx.gov/planning_development/application-updates/Eng_Tracking_Log.xlsx) | Projects before permits | 48 meeting folders and 95 cases in 2026 | Free files | Not measured. Earliest named clue | Daily / 2 days | 3 |
 | [Overture Maps](https://docs.overturemaps.org/) | Places, phone, website, type | 14,839 in the market | Free file | 6,888 Brazos places were in neither other big list, including some parks and stale entries | Monthly / 35 days | 4 |
 | Business property: [Brazos](https://brazoscad.org/certified-data-downloads/), [Grimes](https://grimescad.org/General-Information/Appraisal-Data/Appraisal-Roll) | Business accounts, commercial addresses | Brazos 9,220. Grimes about 3,000, estimated | Free yearly file | 4,391 Brazos accounts were in neither other big list | Yearly, look monthly / 35 days | 4, 12 |
-| Property search: [Robertson](https://esearch.robertsoncad.com/), Burleson, Madison | One business at a time | Pages opened, not counted | Free search | No full file. Used for lookups | As needed | 12 |
+| Property search: [Robertson](https://esearch.robertsoncad.com/), Burleson, Madison | One business at a time | Pages opened, not counted | Free search | No full file, so we only look up one business at a time | **Lookup-only.** No schedule (spec requirement 21) | 12 |
 | [TDLR licenses](https://data.texas.gov/d/7358-krk7) | Salons, contractors, licensed people | 7,218 in the five counties, 909 of them shops or contractors | Free file | 236 of 683 Brazos shops were in none of the big three | Weekly / 8 days | 6 |
 | [Child care](https://data.texas.gov/d/bc5r-88dy) | Centers and home daycares | Brazos 119, Robertson 5 | Free file | 53 of 119 in Brazos were in none of the big three | Weekly / 8 days | 6 |
 | [Medical providers](https://npiregistry.cms.hhs.gov/api/) (NPI) | Clinics and health groups | Bryan 447, College Station 446, three ZIPs 120 | Free | Not measured. Clinics often have no sales permit | Weekly / 8 days | 6 |
@@ -165,12 +165,12 @@ Counts are from December 15, 2026. "Market" means the two counties plus the thre
 | [Real estate](https://data.texas.gov/d/s7ft-44qi) and [insurance](https://data.texas.gov/d/3yqc-fcdt) firms | Firms. Agents go in licensed people | Brazos: 123 broker firms. Insurance: College Station 42, Bryan 38 | Free file | Not measured. No street address | Monthly / 35 days | 7 |
 | [Dentists](https://ls.tsbde.texas.gov/lib/csv/), [physicians](https://data.texas.gov/d/tm3v-pfq9) | Licensed people | Brazos 125 dentists. 629 physicians in the market | Free file | People, not practices, so licensed-people list only | Monthly / 35 days | 7 |
 | [Nursing homes and home health](https://data.cms.gov/provider-data/) | Medicare-certified facilities | 16 and 8 | Free | Not measured. Misses assisted living | Monthly / 35 days | 7 |
-| [Tobacco sellers](https://data.texas.gov/d/n4rp-ar9b) | Stores | Brazos 437, Robertson 65 | Free file | Codex matched 287 of 289 to sales tax. Load once and check the other two | Once | 7 |
+| [Tobacco sellers](https://data.texas.gov/d/n4rp-ar9b) | Stores | Brazos 437, Robertson 65 | Free file | Codex matched 287 of 289 to sales tax. Load once and check the other two | **One-time.** No schedule (spec requirement 21) | 7 |
 | [Restaurant scores](https://www.kbtx.com/2026/12/11/restaurant-report-card-december-10-2026/) (KBTX) | Restaurants, with "No Score" at openings | One weekly article opened | Read the page | Not measured. Stand-in for health permits | Weekly / 8 days | 7 |
 | [Local opening news](https://communityimpact.com/bryan-college-station/business/) | Openings | 6 of 22 front-page stories | Read the page | Not measured | Weekly / 8 days | 7 |
 | A&M [directory](https://directory.tamu.edu), city department pages | Departments | About 35 A&M links, 23 Bryan and 13 College Station departments | Web pages | Needed for separate buyers | Quarterly / 100 days | 8 |
 | [Private schools](https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PRIVATESCH_2324) | Schools | 11 | Free | Not measured. Not on the public school list | Yearly, look quarterly / 100 days | 8 |
-| Google Maps | Every visible field | Unknown until the pilot | Browser agents | Core. Finds what public lists miss | Refresh plan set after the sweep | 9 to 11 |
+| Google Maps | Every visible field | Unknown until the pilot | Browser agents | Core. Finds what public lists miss | Both limits set from the pace measured in Task 9, and recorded here before Task 10 starts | 9 to 11 |
 
 ### Sealed for testing first, then loaded
 
@@ -187,6 +187,8 @@ Counts are from December 15, 2026. "Market" means the two counties plus the thre
 Overlap isn't measured on purpose, because that would spoil the test. Once loaded, each is checked monthly, with a longest delay of 35 days.
 
 ### Leads to check in Task 7
+
+Any lead we decide to keep checking gets a schedule and a longest delay in the table above before its first repeat check.
 
 | Source | What we know | Why it's worth a look |
 |---|---|---|

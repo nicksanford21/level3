@@ -47,7 +47,7 @@ How it gets built is in [plan.md](plan.md).
 18. Saving starts on day one, alongside the first task: new sales-tax permits, new companies, alcohol applications, state building projects, College Station permits and Bryan site plans.
 19. Each run saves everything posted since the last good run, even if several files appeared. The same clue isn't saved twice. A changed site, opening date or status is saved as a new dated entry.
 20. If a run is missed, the next one catches up where the source allows it. Any gap is recorded.
-21. Every source we keep has a set checking schedule and a longest allowed delay, listed in [plan.md](plan.md#sources).
+21. Every source we keep checking has a set checking schedule and a longest allowed delay, listed in [plan.md](plan.md#sources). There are two exceptions: the Robertson, Burleson and Madison property searches are lookup-only, and tobacco permits are loaded one time. Google Maps gets both limits from the pilot, before the full sweep starts.
 
 **A record of the work**
 
