@@ -11,3 +11,7 @@ Compared both build documents with the brief and answers across all five request
 ## 2026-12-16 — Started business coverage re-check
 
 Fetched af0f38f and reviewed the original seven findings to limit the re-check to those fixes. The coordinator confirmed that capture starts on day one and the digest stays deferred because existing businesses come first. Next, verify the revised spec and plan against each finding.
+
+## 2026-12-16 — Finished business coverage re-check
+
+Re-read both files at af0f38f against the seven findings. Closed 1, 2, 5, 6 and 7. Day-one capture is covered. Review 0c63ab6 gives fixes for the remaining refresh limits in 3 and sample scoring in 4. Verified the original review is preserved and the example counts work. Next, the spec author can align the source schedule and test denominators.
