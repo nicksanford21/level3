@@ -25,7 +25,6 @@ How it gets built is in [plan.md](plan.md).
 5. Buying decisions are separate records. Each one covers one product, copiers or card processing, and links to every location it covers. One office buying copiers for four stores is one copier decision linked to four locations. If we don't know who decides, it says "unknown." We never guess.
 6. Each business is labeled open, likely open, coming soon, probably closed, closed or paper-only. Closed and paper-only records are kept, but left out of the main list. "Probably closed" stays visible until confirmed.
 7. Licensed people, permits and projects are kept in their own lists, even when they aren't prospects.
-
 8. Ryan's copy has the shared facts and copier decisions. Home street addresses are masked, and it contains no card-processing decisions or notes.
 
 **Trust**
