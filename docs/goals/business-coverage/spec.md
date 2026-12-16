@@ -10,47 +10,51 @@ How it gets built is in [plan.md](plan.md).
 - Filter by type, such as churches, contractors or clinics.
 - Open separate lists of licensed people, permits and projects, paper-only companies and closed businesses.
 - See a scorecard by area that shows what we tested, what we missed and what we couldn't check.
-- See dated early clues, such as new permits and alcohol applications, saved since the first week.
+- See dated early clues, such as new permits and alcohol applications, saved since day one.
 
 ## Requirements
 
 **Where**
 1. The market is all of Brazos and Robertson counties, ZIP codes 77868 (Navasota), 77836 (Caldwell) and 77864 (Madisonville), and anything within five miles of those three towns' city limits.
-2. Each record is tagged with why it's in: county, ZIP code or five-mile zone. Records we can't place stay on a visible "location unknown" list.
+2. Each record is tagged with why it's in: county, ZIP code or five-mile zone. The boundary is built and tested before any row is filtered. A row we can't place is never thrown away. It goes on a visible "location unknown" list for review.
 
 **What's included**
 
 3. Include businesses of every size, home-based and mobile ones, farms, churches, schools, government offices, nonprofits and clubs. Nobody is dropped for being a poor prospect.
-4. There is one record per location, or per department when departments buy on their own, as at Texas A&M. Each links to its parent company or organization.
-5. Copier and card-processing decisions are tracked separately, because a chain may decide one centrally and the other by store. Both start as "unknown."
+4. Each location gets a record, and so does each department that buys on its own, as at Texas A&M. Each links to its parent company or organization.
+5. Buying decisions are separate records. Each one covers one product, copiers or card processing, and links to every location it covers. One office buying copiers for four stores is one copier decision linked to four locations. If we don't know who decides, it says "unknown." We never guess.
 6. Each business is labeled open, likely open, coming soon, probably closed, closed or paper-only. Closed and paper-only records are kept, but left out of the main list. "Probably closed" stays visible until confirmed.
 7. Licensed people, permits and projects are kept in their own lists, even when they aren't prospects.
 
+8. Ryan's copy has the shared facts and copier decisions. Home street addresses are masked, and it contains no card-processing decisions or notes.
+
 **Trust**
 
-8. Every fact shows its source and the date we saw it. Original rows are never edited.
-9. Every record has a permanent ID that doesn't change when the list is rebuilt.
-10. Two records are joined only when the evidence is strong. Uncertain pairs stay separate and go on a review list. Any join can be undone.
-11. A shared tax number links locations to one company. It never merges them.
-12. Missing from one list, or from a failed download, never marks a business closed.
-13. Every row from every source is accounted for: matched, new, outside the market or set aside with a reason.
+9. Every fact shows its source and the date we saw it. Original rows are never edited.
+10. Every record has a permanent ID that doesn't change when the list is rebuilt.
+11. Two records are joined only when the evidence is strong. Uncertain pairs stay separate and go on a review list. Any join can be undone.
+12. A shared tax number links locations to one company. It never merges them.
+13. Missing from one list, or from a failed download, never marks a business closed.
+14. Every row we read is counted in exactly one of four groups: matched, new, outside the market, or set aside with a reason. The four must add up to the number read.
 
 **Finding what's missing**
 
-14. Google Maps is searched across the whole market, including areas where we know of no businesses.
-15. Every likely-open public record missing from Maps is looked up by name. Every Maps business missing from public records is looked up in state data.
-16. Every suite we can identify in a commercial building has a tenant, is marked vacant, or is marked unresolved. One tenant doesn't clear a whole plaza.
+15. Google Maps is searched across the whole market, including areas where we know of no businesses.
+16. Every likely-open public record missing from Maps is looked up by name. Every Maps business missing from public records is looked up in state data.
+17. Every suite we can identify in a commercial building has a tenant, is marked vacant, or is marked unresolved. One tenant doesn't clear a whole plaza.
 
 **Early clues**
 
-17. From the first week, save new sales-tax permits, new companies, alcohol applications, state building projects, College Station permits and Bryan site plans.
-18. If a download fails, the next run catches up where the source allows it. Any gap is recorded.
+18. Saving starts on day one, alongside the first task: new sales-tax permits, new companies, alcohol applications, state building projects, College Station permits and Bryan site plans.
+19. Each run saves everything posted since the last good run, even if several files appeared. The same clue isn't saved twice. A changed site, opening date or status is saved as a new dated entry.
+20. If a run is missed, the next one catches up where the source allows it. Any gap is recorded.
+21. Every source we keep has a set checking schedule and a longest allowed delay, listed in [plan.md](plan.md#sources).
 
 **A record of the work**
 
-19. Every task adds dated entries to the agent's work log in `docs/log/` when it starts and when it finishes: what was done, why, what was found and what comes next.
-20. Commits are small. Each does one thing, and its message starts with the agent's name and says what changed and why.
-21. Every decision is written down with its reason, in the log, spec or plan. History is never rewritten or deleted.
+22. Every task adds dated entries to the agent's work log in `docs/log/` when it starts and when it finishes: what was done, why, what was found and what comes next.
+23. Commits are small. Each does one thing, and its message starts with the agent's name and says what changed and why.
+24. Every decision is written down with its reason, in the log, spec or plan. History is never rewritten or deleted.
 
 ## Done when
 
@@ -86,7 +90,7 @@ The seven areas are urban Brazos, rural Brazos, Robertson towns, rural Robertson
 
 ## Out of scope
 
-These stay on the [later list](../../later.md): enrichment (finding decision makers and contact details), richer new-business signals, the two softwares, public-records requests, the paid state list and B2B ideas. Alerts and the move to Neon also come later.
+These stay on the [later list](../../later.md): enrichment (finding decision makers and contact details), richer new-business signals, the two softwares, public-records requests, the paid state list and B2B ideas. The daily alert email and the move to Neon also come later. Early clues are saved with their changes, so the alerts can use them from the start.
 
 We do keep a phone number or website when a source already shows it. We just don't go hunting for them yet.
 
@@ -98,7 +102,7 @@ We do keep a phone number or website when a source already shows it. We just don
 |---|---|---|
 | 1 | Make this planning repo private? | **Yes.** The coordinator is changing it. It must show as private before Task 1 starts |
 | 2 | Keep names, phone numbers and addresses in the business data? | **Yes. Don't strip them.** They're allowed in data files only while the repo holding them is private. They stay out of commits, PRs, logs and docs. `AGENTS.md` now says this |
-| 3 | Document the work so it can be traced later? | **Yes.** Requirements 19 to 21 cover it |
+| 3 | Document the work so it can be traced later? | **Yes.** Requirements 22 to 24 cover it |
 
 ### Still open
 
