@@ -61,11 +61,11 @@ Every result is shown as a count, such as "57 of 60," for each area.
 
 | Test | What we divide by | Pass mark |
 |---|---|---|
-| **Hidden lists.** Banks, food stores that take SNAP, pharmacies, public schools and the Madison County chamber | Names on the list that were active and in the market when we sealed it | 95% found on each list |
-| **Hidden trades.** Plumbing and pest control companies, which often have no storefront | Same | 85% found on each list |
+| **Hidden lists.** Banks, food stores that take SNAP, pharmacies, public schools and the Madison County chamber | Eligible names **in the half opened for that round**. Eligible means active and in the market when the list was sealed | 95% found on each list |
+| **Hidden trades.** Plumbing and pest control companies, which often have no storefront | Same: only the half opened for that round | 85% found on each list |
 | **Maps repeat.** A different agent re-searches random squares with different words: 5% of each area's squares, and at least three | All open businesses in those squares, old and new | No more than 2% are new |
 | **Buildings.** Commercial addresses on the Brazos tax roll | **Suites, not addresses.** Each address counts as at least one suite, plus every other suite any source shows | 95% have a tenant, or proof they're vacant or not a business. "Unresolved" counts as a miss |
-| **Record quality.** 300 records checked by hand, split evenly across the seven areas | The 300 records | No more than 2% duplicates and 1% wrong joins |
+| **Record quality.** 300 records checked by hand: 43 in each of six areas and 42 in the seventh. The logged starting number picks which area gets 42 | The 300 records | No more than 2% duplicates and 1% wrong joins |
 | **Buying decisions.** A made-up chain with one copier buyer and three separate card buyers, and two departments that buy on their own | Every link in the example | All correct, with unknowns left as "unknown" |
 | **Ryan's copy** | Every column and row in the file | No home street addresses, and no card-processing decisions or notes |
 | **Rebuild.** Rebuild the finished lists from the saved files | All records | Same records, IDs and counts |
@@ -85,7 +85,7 @@ Every result is shown as a count, such as "57 of 60," for each area.
 
 **How random picks are made.** The computer picks them using a starting number written in the work log before the pick. Anyone can rerun it and get the same picks.
 
-**Fair retests.** Before any other data is read, each hidden list is split at random into two halves. The first half is for the first test. The second stays sealed for one retest. Maps and building retests use new random picks. If no unseen sample is left, the result is marked **"unverified,"** not passed.
+**Fair retests.** Before any other data is read, each hidden list is split at random into two halves. The first half is for the first test, and only that half is scored. For example, finding 48 of its 50 eligible names scores 96%. The second half stays sealed until a retest, which is scored the same way. Maps and building retests use new random picks. If no unseen sample is left, the result is marked **"unverified,"** not passed.
 
 **If a test fails,** we add what we missed, fix the cause and retest. If Nick decides to live with a gap, it's reported as **"accepted gap,"** never as a pass.
 
