@@ -133,6 +133,86 @@ Counts alone don't prove the data is right, so each PR also reports these:
 - **Changes:** one made-up move, rename, new owner and closure each give the right result, with the evidence shown.
 - **Undo:** join two records, undo it, and get both back unchanged.
 
+## Sources
+
+Counts are from December 15, 2026. "Market" means the two counties plus the three ZIP codes, because the five-mile zones haven't been counted yet. **"In none of the big three"** means a quick name-and-address match didn't find it in sales tax, Overture or Brazos business property.
+
+"Check" is how often we look. "Longest delay" runs from the source posting something to us saving it. A late source is flagged in the count report.
+
+### Keep
+
+| Source | What it gives | Coverage we saw | Access | Overlap, and why we keep it | Check / longest delay | Task |
+|---|---|---|---|---|---|---|
+| Sales-tax permits, [active](https://data.texas.gov/d/jrea-zgmq) and [all](https://data.texas.gov/d/3kx8-uryv) | Locations, type, permit and first-sale dates | 8,174 active in the market | Free file | Best base list. 46% of Brazos rows matched neither of the other two big lists | Daily / 2 days | 1, 2, 4 |
+| [Franchise taxpayers](https://data.texas.gov/d/9cir-efmm) | Companies and start dates | 22,418 in the market | Free file | Only 3,266 also hold a sales permit. Finds new and paper companies | Daily / 2 days | 2, 4 |
+| Alcohol [applications](https://data.texas.gov/d/mxm5-tdpj), [licenses](https://data.texas.gov/d/7hf9-qc9f), [moves](https://data.texas.gov/d/wrzc-mwf2) | Bars, restaurants, stores | 8 pending in the five counties. 568 active in Brazos | Free file | Only 7 of 544 Brazos places were in none of the big three. Kept for early clues and changes | Daily / 2 days | 2, 7 |
+| [State building projects](https://www.tdlr.texas.gov/TABS/Search) (TABS) | Address, cost, dates, sometimes tenant | 2026: Brazos 226, Robertson 8 | Free search, no login | Not measured. Early clue with an address | Daily / 2 days | 2 |
+| [College Station permits](https://www.cstx.gov/your-government/departments/planning-development-services-department/building-permits-issued/) | Project, tenant, value, contractor | 480 in November | Free spreadsheet | Not measured. Names tenants early | Daily / 2 days | 3 |
+| Bryan [site plans](https://docs.bryantx.gov/planning_development/SDRC/2026%20SDRC/) and [engineering log](https://docs.bryantx.gov/planning_development/application-updates/Eng_Tracking_Log.xlsx) | Projects before permits | 48 meeting folders and 95 cases in 2026 | Free files | Not measured. Earliest named clue | Daily / 2 days | 3 |
+| [Overture Maps](https://docs.overturemaps.org/) | Places, phone, website, type | 14,839 in the market | Free file | 6,888 Brazos places were in neither other big list, including some parks and stale entries | Monthly / 35 days | 4 |
+| Business property: [Brazos](https://brazoscad.org/certified-data-downloads/), [Grimes](https://grimescad.org/General-Information/Appraisal-Data/Appraisal-Roll) | Business accounts, commercial addresses | Brazos 9,220. Grimes about 3,000, estimated | Free yearly file | 4,391 Brazos accounts were in neither other big list | Yearly, look monthly / 35 days | 4, 12 |
+| Property search: [Robertson](https://esearch.robertsoncad.com/), Burleson, Madison | One business at a time | Pages opened, not counted | Free search | No full file. Used for lookups | As needed | 12 |
+| [TDLR licenses](https://data.texas.gov/d/7358-krk7) | Salons, contractors, licensed people | 7,218 in the five counties, 909 of them shops or contractors | Free file | 236 of 683 Brazos shops were in none of the big three | Weekly / 8 days | 6 |
+| [Child care](https://data.texas.gov/d/bc5r-88dy) | Centers and home daycares | Brazos 119, Robertson 5 | Free file | 53 of 119 in Brazos were in none of the big three | Weekly / 8 days | 6 |
+| [Medical providers](https://npiregistry.cms.hhs.gov/api/) (NPI) | Clinics and health groups | Bryan 447, College Station 446, three ZIPs 120 | Free | Not measured. Clinics often have no sales permit | Weekly / 8 days | 6 |
+| [Nonprofits](https://www.irs.gov/pub/irs-soi/eo_tx.csv) (IRS) | Charities, clubs, some churches | Brazos 1,167 | Free file | 844 were in none of the big three. Many have no office | Monthly / 35 days | 6 |
+| [Trucking](https://data.transportation.gov/d/az4n-8mr2) (FMCSA) | Carriers and fleets | Active: Brazos 939, Robertson 164, three ZIPs 412 | Free file | Not measured. Haulers and movers, often at homes | Weekly / 8 days | 6 |
+| [Vehicle dealers](https://texasdmv.my.salesforce-sites.com/dealers/motorvehicledealerliststaging) | Dealers, address, phone | Brazos 113 rows, Robertson 16 | Free spreadsheet | Not measured. Small and exact | Weekly / 8 days | 7 |
+| [SAM.gov](https://sam.gov) | Organizations registered for federal work | 546 active | Free monthly file | Not measured. Research and professional firms | Monthly / 35 days | 7 |
+| [SBA loans](https://data.sba.gov/dataset/7a-504-foia) | Startups and ownership changes | 37 general business (7(a)) loans since October 2025 | Free file | Not measured. The file runs about three months behind | Monthly / 35 days | 7 |
+| [Engineering firms](https://tbpedownloads.s3-us-west-2.amazonaws.com/roster_firm.zip) | Firm, address, phone | College Station 68, Bryan 30 | Free file | Not measured | Monthly / 35 days | 7 |
+| [Nurseries and florists](https://texasagriculture.gov/Reports-Publications/Reports) | Licensed sellers | Brazos 107, Robertson 25 | Free file | Not measured. No street address | Monthly / 35 days | 7 |
+| [Real estate](https://data.texas.gov/d/s7ft-44qi) and [insurance](https://data.texas.gov/d/3yqc-fcdt) firms | Firms. Agents go in licensed people | Brazos: 123 broker firms. Insurance: College Station 42, Bryan 38 | Free file | Not measured. No street address | Monthly / 35 days | 7 |
+| [Dentists](https://ls.tsbde.texas.gov/lib/csv/), [physicians](https://data.texas.gov/d/tm3v-pfq9) | Licensed people | Brazos 125 dentists. 629 physicians in the market | Free file | People, not practices, so licensed-people list only | Monthly / 35 days | 7 |
+| [Nursing homes and home health](https://data.cms.gov/provider-data/) | Medicare-certified facilities | 16 and 8 | Free | Not measured. Misses assisted living | Monthly / 35 days | 7 |
+| [Tobacco sellers](https://data.texas.gov/d/n4rp-ar9b) | Stores | Brazos 437, Robertson 65 | Free file | Codex matched 287 of 289 to sales tax. Load once and check the other two | Once | 7 |
+| [Restaurant scores](https://www.kbtx.com/2026/12/11/restaurant-report-card-december-10-2026/) (KBTX) | Restaurants, with "No Score" at openings | One weekly article opened | Read the page | Not measured. Stand-in for health permits | Weekly / 8 days | 7 |
+| [Local opening news](https://communityimpact.com/bryan-college-station/business/) | Openings | 6 of 22 front-page stories | Read the page | Not measured | Weekly / 8 days | 7 |
+| A&M [directory](https://directory.tamu.edu), city department pages | Departments | About 35 A&M links, 23 Bryan and 13 College Station departments | Web pages | Needed for separate buyers | Quarterly / 100 days | 8 |
+| [Private schools](https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PRIVATESCH_2324) | Schools | 11 | Free | Not measured. Not on the public school list | Yearly, look quarterly / 100 days | 8 |
+| Google Maps | Every visible field | Unknown until the pilot | Browser agents | Core. Finds what public lists miss | Refresh plan set after the sweep | 9 to 11 |
+
+### Sealed for testing first, then loaded
+
+| Source | Coverage we saw | Access |
+|---|---|---|
+| [Bank branches](https://api.fdic.gov/banks/docs/) | Brazos 63, Robertson 9, three ZIPs 9 | Free |
+| Food stores that take SNAP (USDA) | Brazos 121, Robertson 24, three ZIPs 32 | Free |
+| [Pharmacies](https://www.pharmacy.texas.gov/downloads/phydsk.csv) | 76 active | Free file |
+| [Public schools](https://data.texas.gov/d/hzek-udky) | Brazos 52, Robertson 11 | Free file |
+| [Madison County chamber](https://madisonchamber.net/members.php) | About 116 | Web pages |
+| [Plumbing companies](https://tsbpe.texas.gov/free-licensee-list/) | Brazos 79 master plumbers, Robertson 8 | Free file |
+| [Pest control companies](https://texasagriculture.gov/Reports-Publications/Reports) | Brazos 46, Robertson 0 | Free file |
+
+Overlap isn't measured on purpose, because that would spoil the test. Once loaded, each is checked monthly, with a longest delay of 35 days.
+
+### Leads to check in Task 7
+
+| Source | What we know | Why it's worth a look |
+|---|---|---|
+| [BrazosEats](https://www.brazoseats.com/) | Codex saw 1,395 food establishments | Could stand in for the blocked health department site |
+| [Hearne chamber](https://hearnechamber.com/) | Codex saw 138 listings | Robertson County has few other lists |
+| [Navasota](https://www.navasotagrimeschamber.com/member-directory) chamber | Opens, but needs a browser | Local service businesses |
+| USDA [farm directories](https://www.ams.usda.gov/services/local-regional/food-directories-listings) | Codex opened the page. No local count | Rural sellers |
+| Agendas: [Hearne](https://www.cityofhearne.org/AgendaCenter), [Franklin](https://www.cityoffranklintx.com/government/agendas/), Navasota, Caldwell, Madisonville | Pages opened by one or both of us, except Navasota's, which failed for me | Early clues outside Bryan and College Station |
+| [Construction stormwater permits](https://data.texas.gov/d/6pm5-am5m) | Brazos 96 active, Robertson 20 | Weak early clue |
+| Mall and shopping center directories | Century Square: about 54 tenants | Tenants by suite |
+
+### Blocked or drop
+
+| Source | Decision and why |
+|---|---|
+| Brazos County health permits | **Blocked** for our tools. A person should look |
+| B/CS and Burleson chambers | **Blocked.** A person should look |
+| County business-name filings (DBAs) | **Blocked or no response** in all five counties. A person should look. This is our biggest gap for new one-person businesses |
+| [Mixed-beverage receipts](https://data.texas.gov/d/naix-2893) | **Drop for now.** 214 of 220 taxpayers were already in sales tax. Shows bar sales, so it may help the merchant side later |
+| Bryan utility accounts | **Drop.** No public list found |
+| Bryan permit portal and monthly totals | **Drop.** The portal link was dead, and the monthly report has no business names |
+| College Station inspections | **Drop for now.** No public results list found |
+| Fuel tank, EPA and TCEQ site lists, hemp sellers, credit unions, health centers | **Drop.** Small, or expected to repeat other lists. Not fully tested |
+| Assisted living, food makers, payday lenders | **Gap.** No free file found. Maps has to find these |
+| Paid state new-company list | **Drop.** Nick said no |
+
 ## Maps method
 
 The [Claude plan, section 4](https://github.com/nicksanford21/level3/blob/194eed0/docs/fresh-database/claude-plan.md#4-google-maps), has the starting instructions, fields and search list. Task 9 turns them into files in this repo, with these changes:
